@@ -1,0 +1,585 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    margin: 0;
+    padding: 0;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.title {
+    font-size: 4em;
+    color: #e91e63;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin: 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.subtitle {
+    font-size: 1.5em;
+    color: #ff4081;
+    margin: 10px 0;
+}
+
+.hearts-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hearts-animation::before {
+    content: '💖 💕 ❤️ 💗';
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+    font-size: 2em;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 0.7; }
+}
+
+.counter {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.days {
+    font-size: 3em;
+    color: #e91e63;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.gallery {
+    margin-bottom: 50px;
+}
+
+.gallery h2 {
+    text-align: center;
+    color: #e91e63;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.photo {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.photo:hover {
+    transform: scale(1.05);
+}
+
+.timeline {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+}
+
+.timeline h2 {
+    text-align: center;
+    color: #e91e63;
+    margin-bottom: 30px;
+}
+
+.timeline-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fff;
+    border-left: 4px solid #ff4081;
+    border-radius: 10px;
+}
+
+.date {
+    font-weight: bold;
+    color: #e91e63;
+}
+
+footer {
+    text-align: center;
+    color: #ff4081;
+    padding: 20px;
+}
+
+/* Popup Notifikasi */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.popup-content {
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 400px;
+}
+
+.popup-content h3 {
+    color: #e91e63;
+    margin-bottom: 10px;
+}
+
+.popup-content button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .title { font-size: 2.5em; }
+    .days { font-size: 2em; }
+}
+
+/* Styling lama tetap sama, tambahkan ini di bawah */
+
+/* Countdown Section */
+.countdown {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+#countdown-timer {
+    font-size: 2em;
+    color: #e91e63;
+    font-weight: bold;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#countdown-timer span {
+    background: #ff4081;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    min-width: 60px;
+    text-align: center;
+}
+
+/* Guestbook Section */
+.guestbook {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+}
+
+.guestbook h2 {
+    text-align: center;
+    color: #e91e63;
+    margin-bottom: 30px;
+}
+
+#message-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+#message-form input, #message-form textarea {
+    padding: 12px;
+    border: 2px solid #ff4081;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#message-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#message-form button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+#message-form button:hover {
+    background: #ff4081;
+}
+
+#messages-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.message-item {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    animation: slideIn 0.5s ease;
+    border-left: 4px solid #ff4081;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.message-sender {
+    font-weight: bold;
+    color: #e91e63;
+    margin-bottom: 5px;
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+#lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.nav button {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.nav button:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* Responsive tambahan */
+@media (max-width: 768px) {
+    #countdown-timer { font-size: 1.5em; }
+    .nav { padding: 0 10px; }
+}
+/* Styling lama tetap sama, tambahkan ini di bawah */
+
+/* Musik Control */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#music-toggle {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+#music-toggle:hover {
+    background: #ff4081;
+}
+
+#music-toggle.playing {
+    background: #4caf50;
+}
+
+/* Share Button di Footer */
+footer {
+    text-align: center;
+    color: #ff4081;
+    padding: 20px;
+    position: relative;
+}
+
+#share-wa {
+    background: #25D366; /* Warna WA hijau */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#share-wa:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive untuk mobile */
+@media (max-width: 768px) {
+    .music-control {
+        top: 10px;
+        right: 10px;
+        padding: 8px;
+    }
+    #music-toggle {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+/* Tambahkan ini ke style.css yang sudah ada */
+
+/* Form Upload */
+.upload-section {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.upload-form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #e91e63;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ff4081;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.upload-btn {
+    background: linear-gradient(135deg, #e91e63, #ff4081);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Galeri Dinamis */
+.gallery-info {
+    text-align: center;
+    color: #ff4081;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.empty-gallery {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.photo-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+}
+
+.photo-info {
+    padding: 15px;
+}
+
+.photo-info h4 {
+    color: #e91e63;
+    margin: 0 0 10px 0;
+}
+
+.photo-info p {
+    color: #666;
+    margin: 0 0 8px 0;
+    font-size: 14px;
+}
+
+.photo-info small {
+    color: #999;
+    font-size: 12px;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255,0,0,0.8);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s;
+}
+
+.delete-btn:hover {
+    background: rgba(255,0,0,1);
+}
+
+/* Konfirmasi Popup */
+.popup-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.popup-buttons button.cancel {
+    background: #666;
+}
+
+.popup-buttons button.cancel:hover {
+    background: #888;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .upload-form {
+        padding: 0 10px;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        font-size: 14px;
+    }
+    
+    .upload-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .photo-card {
+        margin-bottom: 20px;
+    }
+}
